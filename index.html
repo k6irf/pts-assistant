@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PTS Assistant">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
     <title>PAREDN PTS Master - Unified Database</title>
     <style>
         :root { --brand: #3b82f6; --bg: #0f172a; --card-bg: #ffffff; --success: #10b981; }
@@ -116,7 +124,7 @@
 </div> 
 <script>
     /**
-     * ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¸ SECURITY FEATURE: UI LOCK
+     * í ½í»¡ï¸ SECURITY FEATURE: UI LOCK
      * Prevents Right-Click, F12, and Source Inspection
      */
     document.addEventListener('contextmenu', e => e.preventDefault());
@@ -40729,7 +40737,7 @@ Sender: ${sender}`;
     
     const banner = document.getElementById('copyBanner');
     if (banner) {
-        banner.innerText = (precedence === "E") ? "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ EMERGENCY MESSAGE COPIED! ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½" : "PTS MESSAGE COPIED TO CLIPBOARD";
+        banner.innerText = (precedence === "E") ? "í ½íº¨ EMERGENCY MESSAGE COPIED! í ½íº¨" : "PTS MESSAGE COPIED TO CLIPBOARD";
         banner.style.display = 'block';
         setTimeout(() => { banner.style.display = 'none'; }, 3000);
     }
@@ -40828,5 +40836,12 @@ function toggleDarkMode() {
     }
 }
 
+if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.error('Service Worker registration failed:', err);
+        });
+      });
+    }
 
 </script>
